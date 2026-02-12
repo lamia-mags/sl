@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Check</title>
+
+<style>
+body{
+  font-family: Arial, sans-serif;
+  text-align: center;
+  margin: 0;
+  height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: linear-gradient(135deg,#ff4d6d,#ff9a9e);
+}
+
+.box{
+  background: white;
+  padding: 30px;
+  border-radius: 15px;
+  width: 320px;
+  box-shadow: 0 10px 25px rgba(0,0,0,0.25);
+}
+
+button{
+  padding: 10px 22px;
+  margin: 8px;
+  border: none;
+  border-radius: 25px;
+  background: #ff4d6d;
+  color: white;
+  font-size: 16px;
+  cursor: pointer;
+}
+
+button:hover{
+  background:#e63956;
+}
+
+a{
+  color:#ff4d6d;
+  font-size:18px;
+  font-weight:bold;
+  text-decoration:none;
+}
+
+.final{
+  background:white;
+  padding:40px;
+  border-radius:20px;
+  box-shadow:0 10px 30px rgba(0,0,0,0.3);
+}
+</style>
+</head>
+
+<body>
+
+<div class="box" id="step1">
+  <h2>Security Check 🤖</h2>
+
+  <input type="checkbox" id="cb">
+  <label for="cb"> I'm not a robot</label>
+
+  <br><br>
+  <button onclick="go()">Continue</button>
+</div>
+
+<div class="box" id="step2" style="display:none;">
+  <h2>Final Step 🔐</h2>
+
+  <button onclick="wrong()">Love</button>
+  <button onclick="ok()">Sorry</button>
+  <button onclick="wrong()">Pizza</button>
+</div>
+
+<div class="final" id="final" style="display:none;">
+  <h1 style="color:#ff4d6d;">I LOVE YOU ❤️</h1>
+  <p>احبك قد الدنيا 💕</p>
+  <p>اسفة 🥺</p>
+
+  <br>
+  <a href="https://www.youtube.com/watch?v=qz3w5BszAQE&list=RDqz3w5BszAQE&start_radio=1" target="_blank">
+    🎵 اضغطي هنا للأغنية
+  </a>
+</div>
+
+<script>
+function go(){
+  if(document.getElementById("cb").checked){
+    step1.style.display="none";
+    step2.style.display="block";
+  }else{
+    alert("علمي على المربع أولاً");
+  }
+}
+
+function wrong(){
+  alert("غلط 😏");
+}
+
+function ok(){
+  step2.style.display="none";
+  final.style.display="block";
+}
+</script>
+
+</body>
+</html>
+
